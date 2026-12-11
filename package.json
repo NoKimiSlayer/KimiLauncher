@@ -1,6 +1,6 @@
 {
   "name": "kimilauncher",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "productName": "Kimi Launcher",
   "description": "Launcher del servidor Chamosafío",
   "author": "NoKimiSlayer (basado en Helios Launcher de Daniel Scalzi)",
@@ -47,6 +47,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dscalzi/HeliosLauncher.git"
+    "url": "git+https://github.com/NoKimiSlayer/KimiLauncher.git"
   }
 }
