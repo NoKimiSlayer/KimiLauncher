@@ -236,7 +236,7 @@ function createWindow() {
             nodeIntegration: true,
             contextIsolation: false
         },
-        backgroundColor: '#171614'
+        backgroundColor: '#3B3B40'
     })
     remoteMain.enable(win.webContents)
 

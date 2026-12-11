@@ -1,8 +1,8 @@
-appId: 'helioslauncher'
-productName: 'Helios Launcher'
+appId: 'cl.nokimislayer.kimilauncher'
+productName: 'Kimi Launcher'
 artifactName: '${productName}-setup-${version}.${ext}'
 
-copyright: 'Copyright © 2018-2026 Daniel Scalzi'
+copyright: 'Kimi Launcher © 2026 NoKimiSlayer · Basado en Helios Launcher © 2018-2026 Daniel Scalzi'
 
 asar: true
 compression: 'maximum'
