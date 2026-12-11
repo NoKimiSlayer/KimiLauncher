@@ -61,7 +61,8 @@ if(!isDev){
                         ipcRenderer.send('autoUpdateAction', 'installUpdateNow')
                     }
                 })
-                showUpdateUI(info)
+                // Kimi Launcher: actualización silenciosa. No se avisa nada; se instala sola al
+                // cerrar el launcher (autoInstallOnAppQuit) y la próxima vez abre la versión nueva.
                 break
             case 'update-not-available':
                 loggerAutoUpdater.info('No new update found.')
