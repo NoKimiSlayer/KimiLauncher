@@ -168,12 +168,13 @@ function updateSelectedServer(serv){
         animateSettingsTabRefresh()
     }
     setLaunchEnabled(serv != null)
+    if(typeof kimiRefreshRam === 'function') kimiRefreshRam()
 }
 // Real text is set in uibinder.js on distributionIndexDone.
 server_selection_button.innerHTML = '&#8226; ' + Lang.queryJS('landing.selectedServer.loading')
-server_selection_button.onclick = async e => {
+// Kimi Launcher: un único servidor, el botón solo muestra su nombre.
+server_selection_button.onclick = e => {
     e.target.blur()
-    await toggleServerSelection(true)
 }
 
 // Update Mojang Status Color
@@ -562,6 +563,7 @@ async function dlAsync(login = true) {
 
         const onLoadComplete = () => {
             toggleLaunchArea(false)
+            remote.getCurrentWindow().hide() // Kimi Launcher: vuelve al cerrar el juego.
             if(hasRPC){
                 DiscordWrapper.updateDetails(Lang.queryJS('landing.discord.loading'))
                 proc.stdout.on('data', gameStateChange)
@@ -613,6 +615,14 @@ async function dlAsync(login = true) {
             proc.stderr.on('data', gameErrorListener)
 
             setLaunchDetails(Lang.queryJS('landing.dlAsync.doneEnjoyServer'))
+
+            // Kimi Launcher: el launcher se oculta cuando el juego terminó de abrir (onLoadComplete)
+            // y vuelve a aparecer al cerrar Minecraft.
+            const kimiWindow = remote.getCurrentWindow()
+            proc.on('close', () => {
+                kimiWindow.show()
+                kimiWindow.focus()
+            })
 
             // Init Discord Hook
             if(distro.rawDistribution.discord != null && serv.rawServer.discord != null){

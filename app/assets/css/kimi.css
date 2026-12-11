@@ -1,0 +1,97 @@
+/*******************************************************************************
+ * Kimi Launcher: estilos propios. Se carga después de launcher.css (Helios)
+ * y solo sobrescribe lo necesario.
+ ******************************************************************************/
+
+:root {
+    --kimi-morado: #7B3F8C;
+    --kimi-morado-claro: #9B59B6;
+    --kimi-morado-suave: rgba(155, 89, 182, 0.25);
+}
+
+/* --- Pantalla principal: lo que no se usa --------------------------------- */
+
+/* Redes sociales y su separador. */
+#externalMedia,
+#mediaContent .mediaDivider {
+    display: none !important;
+}
+
+/* Noticias (botón y panel). */
+#newsButton,
+#newsContainer {
+    display: none !important;
+}
+
+/* Un único servidor: el nombre se muestra, pero no abre el selector. */
+#server_selection_button {
+    cursor: default;
+    pointer-events: none;
+}
+
+/* --- Deslizador de RAM ------------------------------------------------------ */
+
+#kimiRam {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#kimiRamRange {
+    width: 140px;
+    accent-color: var(--kimi-morado-claro);
+    cursor: pointer;
+}
+
+#kimiRamRange:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+#kimiRamLabel {
+    min-width: 46px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+/* --- Acento morado ---------------------------------------------------------- */
+
+#launch_button {
+    background: var(--kimi-morado);
+    border-radius: 4px;
+    padding: 4px 18px;
+    transition: background 0.2s ease;
+}
+
+#launch_button:hover,
+#launch_button:focus {
+    background: var(--kimi-morado-claro);
+    text-shadow: none;
+}
+
+#launch_button:disabled {
+    background: rgba(123, 63, 140, 0.45);
+}
+
+#launch_progress::-webkit-progress-value {
+    background: var(--kimi-morado-claro) !important;
+}
+
+#welcomeButton:hover,
+#welcomeButton:focus {
+    color: var(--kimi-morado-claro);
+}
+
+.loginOptionButton {
+    border-color: var(--kimi-morado-claro) !important;
+}
+
+.loginOptionButton:hover,
+.loginOptionButton:focus {
+    background: var(--kimi-morado-suave) !important;
+}
+
+.settingsNavItem[selected] {
+    color: var(--kimi-morado-claro) !important;
+}

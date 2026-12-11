@@ -124,6 +124,12 @@
         <div id="center">
             <div class="bot_wrapper">
                 <div id="content">
+                    <!-- Kimi Launcher: RAM al lado de Iniciar (las noticias están ocultas). -->
+                    <div id="kimiRam">
+                        <span class="bot_label">RAM</span>
+                        <input id="kimiRamRange" type="range" min="4" max="8" step="0.5" value="6">
+                        <span id="kimiRamLabel">6 GB</span>
+                    </div>
                     <button id="newsButton">
                         <!--<img src="assets/images/icons/arrow.svg" id="newsButtonSVG"/>-->
                         <div id="newsButtonAlert" style="display: none;"></div>
@@ -217,4 +223,5 @@
         </div>
     </div>
     <script src="./assets/js/scripts/landing.js"></script>
+    <script src="./assets/js/scripts/kimi.js"></script>
 </div>
