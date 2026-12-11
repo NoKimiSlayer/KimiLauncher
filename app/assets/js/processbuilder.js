@@ -430,6 +430,10 @@ class ProcessBuilder {
         args.push('-Xms' + ConfigManager.getMinRAM(this.server.rawServer.id))
         args = args.concat(ConfigManager.getJVMOptions(this.server.rawServer.id))
 
+        // Kimi Launcher: marca para el mod Chamosafío. Con ella, el juego muestra el menú de 3
+        // botones y el botón Jugar conecta a esta dirección (la del catálogo).
+        args.push('-Dkimilauncher.server=' + this.server.rawServer.address)
+
         // Main Java Class
         args.push(this.modManifest.mainClass)
 
